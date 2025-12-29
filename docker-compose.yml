@@ -1,0 +1,37 @@
+version: "3.9"
+
+services:
+  db_agente:
+    image: postgres:16
+    container_name: ventas_db
+    environment:
+      POSTGRES_DB: ventas_db
+      POSTGRES_USER: ventas_user
+      POSTGRES_PASSWORD: ventas_password
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - ./data:/docker-entrypoint-initdb.d/data
+      - pg_data:/var/lib/postgresql/data
+    ports:
+      - "5433:5432"   # host:container
+
+  app_agente:
+    build: .
+    container_name: ventas_agent
+    environment:
+      DB_HOST: db_agente
+      DB_PORT: 5432
+      DB_NAME: ventas_db
+      DB_USER: ventas_user
+      DB_PASSWORD: ventas_password
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      MODEL_NAME: gpt-4.1-mini
+    depends_on:
+      - db_agente
+    volumes:
+      - ./output:/app/output
+    stdin_open: true   # para usar input()
+    tty: true
+
+volumes:
+  pg_data:

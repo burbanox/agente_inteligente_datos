@@ -1,0 +1,11 @@
+id,vendedor,sede,producto,cantidad,precio,fecha
+1,Ana,Bogota,Portátil,2,2500000,2025-01-10
+2,Carlos,Medellín,Mouse,10,50000,2025-01-11
+3,Ana,Bogota,Teclado,5,80000,2025-01-12
+4,Luisa,Medellín,Portátil,1,2600000,2025-01-13
+5,Pedro,Cali,Monitor,3,900000,2025-01-13
+6,Carlos,Medellín,Monitor,2,850000,2025-01-14
+7,Ana,Bogota,Mouse,15,45000,2025-01-15
+8,Luisa,Medellín,Teclado,7,78000,2025-01-16
+9,Pedro,Bogota,Portátil,1,2400000,2025-01-17
+10,Carlos,Medellín,Portátil,3,2550000,2025-01-18
